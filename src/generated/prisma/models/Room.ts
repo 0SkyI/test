@@ -283,10 +283,10 @@ export type RoomOrderByWithRelationInput = {
 
 export type RoomWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  name?: string
   AND?: Prisma.RoomWhereInput | Prisma.RoomWhereInput[]
   OR?: Prisma.RoomWhereInput[]
   NOT?: Prisma.RoomWhereInput | Prisma.RoomWhereInput[]
-  name?: Prisma.StringFilter<"Room"> | string
   floor?: Prisma.IntFilter<"Room"> | number
   capacity?: Prisma.IntFilter<"Room"> | number
   hasProjector?: Prisma.BoolFilter<"Room"> | boolean
@@ -296,7 +296,7 @@ export type RoomWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Room"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Room"> | Date | string
   bookings?: Prisma.BookingListRelationFilter
-}, "id">
+}, "id" | "name">
 
 export type RoomOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -333,7 +333,7 @@ export type RoomScalarWhereWithAggregatesInput = {
 }
 
 export type RoomCreateInput = {
-  name?: string
+  name: string
   floor: number
   capacity: number
   hasProjector?: boolean
@@ -347,7 +347,7 @@ export type RoomCreateInput = {
 
 export type RoomUncheckedCreateInput = {
   id?: number
-  name?: string
+  name: string
   floor: number
   capacity: number
   hasProjector?: boolean
@@ -388,7 +388,7 @@ export type RoomUncheckedUpdateInput = {
 
 export type RoomCreateManyInput = {
   id?: number
-  name?: string
+  name: string
   floor: number
   capacity: number
   hasProjector?: boolean
@@ -495,7 +495,7 @@ export type RoomUpdateOneRequiredWithoutBookingsNestedInput = {
 }
 
 export type RoomCreateWithoutBookingsInput = {
-  name?: string
+  name: string
   floor: number
   capacity: number
   hasProjector?: boolean
@@ -508,7 +508,7 @@ export type RoomCreateWithoutBookingsInput = {
 
 export type RoomUncheckedCreateWithoutBookingsInput = {
   id?: number
-  name?: string
+  name: string
   floor: number
   capacity: number
   hasProjector?: boolean
