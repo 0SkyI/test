@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+enum BookingStatus {
+  ACTIVE
+  CANCELLED
+  COMPLETED
+}
+
+model User {
+  id                Int       @id @default(autoincrement())
+  name              String   @default("Anonymous")
+  email             String    @unique
+  department        String?
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  bookings          Booking[]
+}
+
+model Room {
+  id                Int       @id @default(autoincrement())
+  name              String    @unique
+  floor             Int
+  capacity          Int
+  hasProjector      Boolean   @default(false)
+  hasBoard          Boolean   @default(false)
+  description       String?
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  bookings          Booking[] 
+}
+
+model Booking {
+  id                Int       @id @default(autoincrement())
+  userId            Int
+  roomId            Int
+  startTime         DateTime
+  endTime           DateTime
+  purpose           String
+  participantsCount Int
+  comment           String?
+  status            BookingStatus @default(ACTIVE)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  User              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  Room              Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+}
